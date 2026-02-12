@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Za tebe</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* POZADINA */
+.bg{
+ position:fixed;
+ inset:0;
+ background:linear-gradient(160deg,#ff2d75,#ff6fa5,#ffd1e6);
+ z-index:-2;
+}
+
+body{
+ margin:0;
+ height:100vh;
+ overflow:hidden;
+ font-family:'Montserrat',sans-serif;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ perspective:1000px;
+}
+
+/* SADRŽAJ */
+.content{
+ position:absolute;
+ text-align:center;
+ opacity:0;
+ transform:scale(.8);
+ transition:1.2s;
+ z-index:2;
+}
+
+.show{
+ opacity:1;
+ transform:scale(1);
+}
+
+h1{
+ font-size: clamp(32px,8vw,64px);
+ color:white;
+ letter-spacing:3px;
+ text-shadow:0 0 30px rgba(255,255,255,0.7);
+ margin:0;
+}
+
+.names{
+ font-size: clamp(26px,6vw,48px);
+ color:white;
+ margin-top:25px;
+}
+
+.date{
+ font-size: clamp(16px,4vw,22px);
+ color:white;
+ margin-top:5px;
+}
+
+/* KOVERTA */
+.envelope{
+ position:fixed;
+ inset:0;
+ background:#ffd6e7;
+ z-index:10;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-direction:column;
+ animation:fadeOut 1.5s forwards;
+ animation-delay:3s;
+}
+
+.flap{
+ position:absolute;
+ top:0;
+ left:0;
+ width:100%;
+ height:50%;
+ background:#ffc2da;
+ clip-path:polygon(0 0,100% 0,50% 100%);
+ transform-origin:top;
+ animation:openFlap 1.5s forwards;
+ animation-delay:1s;
+ z-index:1;
+ backface-visibility:hidden;
+}
+
+.seal{
+ width:80px;
+ height:80px;
+ z-index:5;
+}
+
+@keyframes openFlap{
+ to{ transform:rotateX(180deg); }
+}
+
+@keyframes fadeOut{
+ to{ opacity:0; visibility:hidden; }
+}
+
+/* SRCA */
+.heart{
+ position:absolute;
+ top:-40px;
+ z-index:4;
+ animation:fall linear forwards;
+}
+
+@keyframes fall{
+ to{ transform:translateY(110vh) rotate(360deg); }
+}
+
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+
+<div class="content" id="content">
+<h1>SREĆAN DAN ZALJUBLJENIH</h1>
+<div class="names">Andjela i Nikola</div>
+<div class="date">04.10.2025.</div>
+</div>
+
+<div class="envelope">
+<div class="seal" id="seal"></div>
+<div class="flap"></div>
+</div>
+
+<script>
+
+/* FUNKCIJA ZA CRTANJE SVG SRCA */
+function createHeart(color){
+ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+ svg.setAttribute("viewBox","0 0 32 29");
+ svg.setAttribute("width","100%");
+ svg.setAttribute("height","100%");
+
+ const path=document.createElementNS("http://www.w3.org/2000/svg","path");
+ path.setAttribute("d","M23.6,0c-3.4,0-6.4,2-7.6,5.1C14.8,2,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9,16,20.6,16,20.6S32,17.4,32,8.4C32,3.8,28.2,0,23.6,0z");
+ path.setAttribute("fill",color);
+
+ svg.appendChild(path);
+ return svg;
+}
+
+/* PEČAT SRCE */
+document.getElementById("seal")
+.appendChild(createHeart("#ff3b6b"));
+
+setTimeout(()=>{
+ document.getElementById("content")
+ .classList.add("show");
+ startHearts();
+},3200);
+
+/* GENERATOR SRCA */
+function startHearts(){
+ setInterval(()=>{
+   let heart=document.createElement("div");
+   heart.className="heart";
+
+   let hue=330+Math.random()*30;
+   let color="hsl("+hue+",85%,60%)";
+
+   heart.appendChild(createHeart(color));
+
+   let size=18+Math.random()*40;
+   heart.style.width=size+"px";
+   heart.style.height=size+"px";
+   heart.style.left=Math.random()*100+"vw";
+   heart.style.animationDuration=(4+Math.random()*4)+"s";
+
+   document.body.appendChild(heart);
+   setTimeout(()=>heart.remove(),8000);
+
+ },200);
+}
+
+</script>
+
+</body>
+</html>
